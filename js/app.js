@@ -1,13 +1,25 @@
 'use strict';
 /* Connects every control on the page, then starts the app. Loaded last. */
 
-const TABS=['colors','place','style','layout','text'];
-function openTab(t,focus){TABS.forEach(x=>{const on=x===t,b=$('#tab-'+x);b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$('#p-'+x).hidden=!on;if(on&&focus)b.focus()});$('#panel').scrollTop=0;closeSearch()}
+const TABS=['colors','style','layout','text'];
+function openTab(t,focus){TABS.forEach(x=>{const on=x===t,b=$('#tab-'+x);b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$('#p-'+x).hidden=!on;if(on&&focus)b.focus()});$('#panel').scrollTop=0;closeSearch();popular(false);shades(false);foldDock(false);edges()}
+/* the design bar folds down to its tabs, for a bigger poster */
+function foldDock(on){$('#dock').classList.toggle('shut',on);$('#panel').hidden=on;$('#fold').setAttribute('aria-expanded',String(!on));$('#foldText').textContent=on?'Show':'Hide';if(on)shades(false)}
+function shades(on){$('#shadesBox').hidden=!on;$('#shadesBtn').setAttribute('aria-expanded',String(on))}
+/* rows that run past the edge fade out there, and the mouse wheel moves them sideways */
+const strips=()=>[...document.querySelectorAll('.pane:not([hidden]),#tpl')];
+function edges(){strips().forEach(s=>{const x=s.scrollLeft,max=s.scrollWidth-s.clientWidth;s.classList.toggle('more-l',x>4);s.classList.toggle('more-r',x<max-4)})}
+/* popular places open under the search box while it is empty */
+function popular(on){$('#popular').hidden=!on}
 
 function wire(){
   TABS.forEach(t=>{$('#tab-'+t).onclick=()=>openTab(t)});
-  $('#nav').onkeydown=e=>{const i=TABS.findIndex(t=>$('#tab-'+t)===document.activeElement),d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(i<0||!d)return;e.preventDefault();openTab(TABS[(i+d+5)%5],true)};
+  $('#nav').onkeydown=e=>{const i=TABS.findIndex(t=>$('#tab-'+t)===document.activeElement),d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(i<0||!d)return;e.preventDefault();openTab(TABS[(i+d+TABS.length)%TABS.length],true)};
   openTab('colors');
+  $('#fold').onclick=()=>foldDock(!$('#panel').hidden);$('#shadesBtn').onclick=()=>shades($('#shadesBox').hidden);
+  document.querySelectorAll('.pane,#tpl').forEach(s=>{s.addEventListener('scroll',edges,{passive:true});
+    s.addEventListener('wheel',e=>{const max=s.scrollWidth-s.clientWidth;if(max<2||Math.abs(e.deltaX)>=Math.abs(e.deltaY)||getComputedStyle(s).overflowX!=='auto')return;const to=clamp(s.scrollLeft+e.deltaY,0,max);if(to===s.scrollLeft)return;e.preventDefault();e.stopPropagation();s.scrollLeft=to},{passive:false})});
+  new ResizeObserver(edges).observe($('#panel'));syncs.push(()=>requestAnimationFrame(edges));
 
   /* image in: browse, drop anywhere, paste */
   const file=$('#file');file.onchange=()=>{if(file.files[0])useFile(file.files[0]);file.value=''};
@@ -23,19 +35,19 @@ function wire(){
   /* place */
   const q=$('#q');
   // open the connection as soon as search looks likely, so the first suggestions arrive sooner
-  let warmed=false;const warm=()=>{if(warmed)return;warmed=true;document.head.append(el('link',{rel:'preconnect',href:'https://photon.komoot.io',crossOrigin:'anonymous'}))};q.onfocus=warm;$('#tab-place').addEventListener('click',warm);
-  q.oninput=()=>{clearTimeout(searchT);const v=q.value.trim();if(v.length<2){closeSearch();return}searchT=setTimeout(()=>search(v),300)};
+  let warmed=false;const warm=()=>{if(warmed)return;warmed=true;document.head.append(el('link',{rel:'preconnect',href:'https://photon.komoot.io',crossOrigin:'anonymous'}))};q.onfocus=()=>{warm();if(!q.value.trim())popular(true)};q.onclick=q.onfocus;
+  q.oninput=()=>{clearTimeout(searchT);const v=q.value.trim();popular(!v);if(v.length<2){closeSearch();return}searchT=setTimeout(()=>search(v),300)};
   q.onkeydown=e=>{const n=hits.length;
     if(e.key==='ArrowDown'&&n){e.preventDefault();mark((active+1)%n)}else if(e.key==='ArrowUp'&&n){e.preventDefault();mark((active-1+n)%n)}
     else if(e.key==='Enter'){e.preventDefault();if(n&&!box().hidden&&q.dataset.for===q.value.trim())choose(hits[active]);else if(q.value.trim())search(q.value.trim(),true)}
     else if(e.key==='Escape'&&!box().hidden){e.preventDefault();closeSearch()}};
-  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#search'))closeSearch();if(!e.target.closest('.sizer'))sizeMenu(false)});
-  CITIES.forEach(c=>{const b=el('button',{className:'pick'});b.append(el('b',{textContent:c.name}),el('span',{textContent:c.country||'City state'}));b.onclick=()=>goTo(c);$('#cities').append(b)});
+  $('#where').addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#popular').hidden){popular(false);q.focus();popular(false)}});
+  $('#where').addEventListener('focusout',e=>{if(e.relatedTarget&&!e.relatedTarget.closest('#search,#popular'))popular(false)});
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#search'))closeSearch();if(!e.target.closest('#search,#popular'))popular(false);if(!e.target.closest('#shadesBox,#shadesBtn'))shades(false);if(!e.target.closest('.sizer'))sizeMenu(false)});
+  CITIES.forEach(c=>{const b=el('button',{className:'pick'});b.append(el('b',{textContent:c.name}),el('span',{textContent:c.country||'City state'}));b.onclick=()=>{popular(false);goTo(c)};$('#cities').append(b)});
   syncs.push(()=>[...$('#cities').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(S.place.name===CITIES[i].name&&S.place.lat===CITIES[i].lat))));
-  $('#zoom').oninput=e=>{hideHint();moveMap({zoom:+e.target.value});commitSoon()};
   $('#rot').oninput=e=>{moveMap({bearing:+e.target.value});commitSoon()};
   document.querySelectorAll('[data-zoom]').forEach(b=>{b.onclick=()=>nudge(+b.dataset.zoom,0)});
-  document.querySelectorAll('[data-rot]').forEach(b=>{b.onclick=()=>nudge(0,+b.dataset.rot)});
   $('#compass').onclick=()=>{moveMap({bearing:0},true);commitSoon()};
   $('#recenter').onclick=()=>{const p=S.place;moveMap({lat:p.lat,lng:p.lng,zoom:p.zoom},true);commitSoon()};
   syncs.push(syncView);
@@ -54,7 +66,7 @@ function wire(){
   choices('#segBlend',[['Side by side','side'],['Top and bottom','down']],()=>S.blend,v=>{S.blend=v});
   choices('#segRatio',RATIOS.map(r=>[r.id==='A4'?'A size':r.id,r.id]),()=>S.ratio,v=>{S.ratio=v});
   choices('#segOrient',[['Portrait','portrait'],['Landscape','landscape']],()=>S.orient,v=>{S.orient=v});
-  syncs.push(()=>{$('#ratioNote').textContent=RATIOS.find(r=>r.id===S.ratio).note;$('#orientRow').hidden=S.ratio==='1:1'});
+  syncs.push(()=>{$('#ratioNote').textContent=RATIOS.find(r=>r.id===S.ratio).note;$('#orientRow').hidden=S.ratio==='1:1';$('#wayRow').hidden=S.ratio==='1:1'&&!S.two});
   toggle('#tBorder','border');
 
   /* text */
@@ -77,7 +89,7 @@ function wire(){
   SIZES.forEach(([w,name])=>{const b=el('button',{},`${icon('tick').replace('class="i"','class="i tick"')}<b>${name}</b><span></span>`);b.setAttribute('role','menuitemradio');b.onclick=()=>{S.exportW=w;save();syncUI();sizeMenu(false);$('#sizeBtn').focus()};menu.append(b)});
   syncs.push(()=>{
     if(!sizeInfo(S.exportW).ok)S.exportW=(SIZES.filter(s=>sizeInfo(s[0]).ok).pop()||SIZES[0])[0];
-    const cur=sizeInfo(S.exportW);$('#sizeLabel').textContent=innerWidth<=820?SIZES.find(s=>s[0]===S.exportW)[1].split(' ')[0]:`${SIZES.find(s=>s[0]===S.exportW)[1]}, ${cur.W} × ${cur.H} px`;
+    const cur=sizeInfo(S.exportW);const size=SIZES.find(s=>s[0]===S.exportW)[1];$('#sizeLabel').textContent=innerWidth<=820?size.split(' ')[0]:size;$('#sizeBtn').title=`${cur.W} × ${cur.H} px`;
     SIZES.forEach(([w,,use],i)=>{const n=sizeInfo(w),b=menu.children[i];b.disabled=!n.ok;b.setAttribute('aria-checked',String(w===S.exportW));$('span',b).textContent=`${n.W} × ${n.H} px, `+(n.ok?use?'for '+use:`prints at ${n.print}`:'too large for this device')})});
   $('#sizeBtn').onclick=()=>sizeMenu(menu.hidden);
   $('.sizer').onkeydown=e=>{if(menu.hidden)return;const items=[...menu.children].filter(b=>!b.disabled),i=items.indexOf(document.activeElement);

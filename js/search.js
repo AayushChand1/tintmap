@@ -40,10 +40,10 @@ async function search(typed,enter){
       if(ctl!==searchCtl)return;
       j.length?showHits(j.map(x=>{const b=(x.boundingbox||[]).map(Number),name=x.name||x.display_name.split(',')[0],rank=+x.place_rank,c=(x.address||{}).country||'';
         return{name,country:c===name?'':c,cc:(x.address||{}).country_code||'',detail:x.display_name.split(',').slice(1).join(',').trim(),lat:+x.lat,lng:+x.lon,type:rank<=4?'country':rank<=9?'state':rank<=12?'county':rank<=16?'city':rank<26?'district':'house',bounds:b.length===4?[[b[2],b[0]],[b[3],b[1]]]:null}})):none();
-    }catch(_){if(ctl===searchCtl)showNote('Search can’t be reached. Check your connection, or choose a popular place below.')}
+    }catch(_){if(ctl===searchCtl)showNote('Search can’t be reached. Check your connection, or clear the box to pick a popular place.')}
   }finally{clearTimeout(timer);clearTimeout(slow)}}
 async function choose(h){
-  closeSearch();$('#q').value='';$('#q').blur();
+  closeSearch();$('#q').value='';popular(false);$('#q').blur();
   let zoom=13;
   const home=S.side,live=M[home];
   if(h.bounds&&live){try{const c=live.map.cameraForBounds(h.bounds,{padding:50});if(c)zoom=c.zoom}catch(e){}}

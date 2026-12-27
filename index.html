@@ -49,6 +49,23 @@
       <svg viewBox="4 0 56 60" aria-hidden="true" id="mark"><path d="M11.62 17.4A1.7 1.7 0 0 1 10.14 14.88A25 25 0 0 1 53.86 14.88A1.7 1.7 0 0 1 52.38 17.4Z"/><path d="M8.7 25H25A3.2 3.2 0 0 1 28.2 28.2V54.43A1.7 1.7 0 0 1 25.3 55.64L14.34 44.69A25 25 0 0 1 7 26.68A1.7 1.7 0 0 1 8.7 25Z"/><path d="M55.3 25H39A3.2 3.2 0 0 0 35.8 28.2V54.43A1.7 1.7 0 0 0 38.7 55.64L49.66 44.69A25 25 0 0 0 57 26.68A1.7 1.7 0 0 0 55.3 25Z"/></svg>
       <h1><span class="vh">Tintmap</span><svg viewBox="0 -67 359.5 91" aria-hidden="true" id="wordmark"><path d="M0 -58.5H47M23.5 -58.5V0M61 -44V0M86 -44V0M86 -21.500A17 17 0 0 1 120 -21.5V0M146.5 -58V-17A11.500 11.500 0 0 0 158 -5.500H163.5M133.5 -38.500H163.5M180 -44V0M180 -23.500A15 15 0 0 1 210 -23.500V0M210 -23.500A15 15 0 0 1 240 -23.500V0M295.5 -44V0M295.5 -22A16.750 16.750 0 1 1 262 -22A16.750 16.750 0 1 1 295.5 -22M320.5 -44V18M320.5 -22A16.750 16.750 0 1 1 354 -22A16.750 16.750 0 1 1 320.5 -22" fill="none" stroke="currentColor" stroke-width="11"/><circle cx="61" cy="-59.5" r="6.6" fill="currentColor"/></svg></h1>
     </div>
+
+    <!-- where: everything about the place -->
+    <div class="where" id="where">
+      <div class="homes" id="homesP" role="group" aria-label="Home to edit"></div>
+      <div class="search" id="search">
+        <svg class="i"><use href="#i-find"/></svg>
+        <input class="field" id="q" type="search" placeholder="City, address or coordinates" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-label="Search for a place">
+        <div class="results" id="results" role="listbox" aria-label="Places" hidden></div>
+      </div>
+      <div class="popular" id="popular" hidden>
+        <h2>Popular places</h2><p class="note" id="placeNote"></p>
+        <div class="places" id="cities"></div>
+      </div>
+      <div class="seg" id="segTwo" role="group" aria-label="How many places"></div>
+    </div>
+
+    <div class="acts">
     <button class="icon" id="undo" type="button" aria-label="Undo" title="Undo"><svg class="i"><use href="#i-undo"/></svg></button>
     <button class="icon" id="redo" type="button" aria-label="Redo" title="Redo"><svg class="i"><use href="#i-redo"/></svg></button>
     <button class="icon" id="reset" type="button" aria-label="Start over" title="Start over"><svg class="i"><use href="#i-new"/></svg></button>
@@ -57,112 +74,8 @@
       <div class="menu" id="sizeMenu" role="menu" aria-label="Download size" hidden></div>
     </div>
     <button class="btn primary" id="dl" type="button"><svg class="i touch-hide" style="width:17px;height:17px"><use href="#i-down"/></svg><span id="dlText">Download</span></button>
+    </div>
   </header>
-
-  <nav class="nav" role="tablist" aria-label="Poster settings" id="nav">
-    <button role="tab" id="tab-colors" aria-controls="p-colors"><svg class="i"><use href="#i-drop"/></svg>Colors</button>
-    <button role="tab" id="tab-place" aria-controls="p-place"><svg class="i"><use href="#i-pin"/></svg>Place</button>
-    <button role="tab" id="tab-style" aria-controls="p-style"><svg class="i"><use href="#i-map"/></svg>Style</button>
-    <button role="tab" id="tab-layout" aria-controls="p-layout"><svg class="i"><use href="#i-frame"/></svg>Layout</button>
-    <button role="tab" id="tab-text" aria-controls="p-text"><svg class="i"><use href="#i-text"/></svg>Text</button>
-  </nav>
-  <!-- the credit: under the tabs on computers, at the end of the settings on small screens -->
-  <p class="credit side">Tool by <a href="https://aayush-chand.com.np/" target="_blank" rel="noopener" title="Open aayush-chand.com.np">Aayush Chand</a></p>
-
-  <div class="panel" id="panel">
-    <section class="pane" id="p-colors" role="tabpanel" aria-labelledby="tab-colors">
-      <header><h2>Colors</h2><p id="colorsNote"></p></header>
-      <div class="homes" id="homesC" role="group" aria-label="Home to color"></div>
-      <div class="group">
-        <div class="src" id="drop">
-          <div class="thumb"><img id="srcImg" alt=""></div>
-          <div style="min-width:0"><b id="srcName"></b><span><em>Upload a logo or flag</em><br>or drop or paste an image</span></div>
-          <input type="file" id="file" accept="image/*,.svg,.webp,.avif" aria-label="Upload a logo or flag image">
-        </div>
-        <label class="switch" id="bgRow" hidden><span>Ignore background <span class="chip" id="bgChip"></span><small>Leave the flat color around the image out</small></span><input type="checkbox" id="ignoreBg"><i></i></label>
-        <button class="link" id="useFlag" type="button" style="align-self:flex-start"></button>
-      </div>
-      <div class="group">
-        <div class="bar3" id="shareBar" aria-hidden="true"></div>
-        <div id="colors" style="display:grid;gap:10px"></div>
-        <div class="row">
-          <button class="btn small" id="shuffle" type="button"><svg class="i" style="width:16px;height:16px"><use href="#i-swap"/></svg>Shuffle</button>
-          <button class="btn small" id="copyPal" type="button">Copy all</button>
-          <button class="btn small" id="resetPal" type="button">Reset</button>
-        </div>
-        <details><summary>Shades</summary><div class="shades" id="shades"></div><p class="note" style="margin-top:8px">Click a shade to copy its code.</p></details>
-      </div>
-      <div class="group">
-        <h3>Or start from</h3>
-        <div class="seg" id="segTpl" role="group" aria-label="Starting images"></div>
-        <input class="field" id="flagQ" type="search" placeholder="Search all countries" autocomplete="off" aria-label="Search all country flags">
-        <div class="tiles" id="tpl"></div>
-        <button class="link" id="flagAll" type="button" style="align-self:flex-start"></button>
-      </div>
-    </section>
-
-    <section class="pane" id="p-place" role="tabpanel" aria-labelledby="tab-place" hidden>
-      <header><h2>Place</h2><p id="placeNote"></p></header>
-      <div class="group" style="margin-bottom:-6px">
-        <div class="seg" id="segTwo" role="group" aria-label="How many places"></div>
-        <div class="homes" id="homesP" role="group" aria-label="Home to edit"></div>
-      </div>
-      <div class="search" id="search">
-        <svg class="i"><use href="#i-find"/></svg>
-        <input class="field" id="q" type="search" placeholder="City, address or coordinates" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-label="Search for a place">
-        <div class="results" id="results" role="listbox" aria-label="Places" hidden></div>
-      </div>
-      <div class="group">
-        <label class="cap between" for="zoom">Zoom <output id="zoomOut"></output></label>
-        <div class="slide"><button class="icon" type="button" data-zoom="-0.5" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button><input type="range" id="zoom" min="1.5" max="18" step="0.05"><button class="icon" type="button" data-zoom="0.5" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button></div>
-        <label class="cap between" for="rot">Rotation <output id="rotOut"></output></label>
-        <div class="slide"><button class="icon" type="button" data-rot="-15" aria-label="Rotate left 15 degrees"><svg class="i"><use href="#i-ccw"/></svg></button><input type="range" id="rot" min="-180" max="180" step="1"><button class="icon" type="button" data-rot="15" aria-label="Rotate right 15 degrees"><svg class="i"><use href="#i-cw"/></svg></button></div>
-      </div>
-      <div class="group"><h3>Popular places</h3><div class="places" id="cities"></div></div>
-    </section>
-
-    <section class="pane" id="p-style" role="tabpanel" aria-labelledby="tab-style" hidden>
-      <header><h2>Style</h2><p>How your colors are used on the map.</p></header>
-      <div class="cards" id="presets" role="group" aria-label="Map style"></div>
-      <div class="group"><h3>Labels on the map</h3><div class="seg" id="segLabels" role="group" aria-label="Labels on the map"></div></div>
-      <div class="group"><h3>Roads shown</h3><div class="seg" id="segDetail" role="group" aria-label="Roads shown"></div></div>
-      <div class="group">
-        <label class="cap between" for="road">Road thickness <output id="roadOut"></output></label>
-        <input type="range" id="road" min="0.5" max="2.2" step="0.05">
-        <div class="ends" aria-hidden="true"><span>Fine</span><span>Heavy</span></div>
-      </div>
-      <label class="switch"><span>Buildings<small id="buildNote"></small></span><input type="checkbox" id="tBuild"><i></i></label>
-    </section>
-
-    <section class="pane" id="p-layout" role="tabpanel" aria-labelledby="tab-layout" hidden>
-      <header><h2>Layout</h2><p>The shape of the poster and its map.</p></header>
-      <div class="group"><h3>Map shape</h3><div class="cards shape" id="layouts" role="group" aria-label="Map shape"></div></div>
-      <div class="group" id="blendRow"><h3>Two homes meet</h3><div class="seg" id="segBlend" role="group" aria-label="How the two homes meet"></div></div>
-      <div class="group"><h3>Proportions</h3><div class="seg" id="segRatio" role="group" aria-label="Proportions"></div><p class="note" id="ratioNote"></p></div>
-      <div class="group" id="orientRow"><h3>Orientation</h3><div class="seg" id="segOrient" role="group" aria-label="Orientation"></div></div>
-      <label class="switch"><span>Border line<small>A thin line around the poster edge</small></span><input type="checkbox" id="tBorder"><i></i></label>
-    </section>
-
-    <section class="pane" id="p-text" role="tabpanel" aria-labelledby="tab-text" hidden>
-      <header><h2>Text</h2><p>What the poster says below the map.</p></header>
-      <div class="group">
-        <label class="cap" for="title">Title</label><input class="field" id="title" maxlength="60" autocomplete="off">
-        <label class="cap" for="subtitle" style="margin-top:6px">Subtitle</label><input class="field" id="subtitle" maxlength="60" autocomplete="off">
-        <button class="link" id="usePlace" type="button" style="align-self:flex-start"></button>
-      </div>
-      <div class="group"><h3>Title font</h3><div class="fonts" id="fonts" role="group" aria-label="Title font"></div></div>
-      <div class="group">
-        <label class="cap between" for="tsize">Title size <output id="tsizeOut"></output></label>
-        <input type="range" id="tsize" min="40" max="100" step="1">
-      </div>
-      <div>
-        <label class="switch"><span>All capitals</span><input type="checkbox" id="tCaps"><i></i></label>
-        <label class="switch"><span>Coordinates</span><input type="checkbox" id="tCoords"><i></i></label>
-        <label class="switch"><span>Palette dots</span><input type="checkbox" id="tDots"><i></i></label>
-      </div>
-    </section>
-    <p class="credit foot">Tool by <a href="https://aayush-chand.com.np/" target="_blank" rel="noopener" title="Open aayush-chand.com.np">Aayush Chand</a></p>
-  </div>
 
   <main class="stage" id="stage" aria-label="Poster preview">
     <div class="loading" id="loading"></div>
@@ -174,20 +87,99 @@
       </div></div>
     </div>
     <div class="tools" role="group" aria-label="Map controls">
-      <div class="sides" id="sides" role="group" aria-label="Home to edit"></div>
-      <hr id="sidesLine">
-      <button class="icon" type="button" data-zoom="-0.5" aria-label="Zoom out" title="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button>
-      <output id="zoomOut2" class="touch-hide" aria-label="Zoom level"></output>
       <button class="icon" type="button" data-zoom="0.5" aria-label="Zoom in" title="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button>
+      <output id="zoomOut2" aria-label="Zoom level"></output>
+      <button class="icon" type="button" data-zoom="-0.5" aria-label="Zoom out" title="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button>
       <hr>
       <button class="icon" id="compass" type="button" aria-label="Point north up" title="Point north up"><svg class="i" id="needle" viewBox="0 0 24 24" style="stroke-width:1.3"><path d="M12 3l3.200 9H8.800z" fill="currentColor"/><path d="M12 21l3.200-9H8.800z"/></svg></button>
       <button class="icon" id="recenter" type="button" aria-label="Back to the chosen place" title="Back to the chosen place"><svg class="i"><use href="#i-target"/></svg></button>
     </div>
     <div class="pill" id="hint" hidden></div>
     <div class="oops" id="oops" role="alert" hidden><b>The map isn’t loading</b><p>Check your internet connection. Your design is saved.</p><button class="btn primary" id="retry" type="button">Try again</button></div>
+    <p class="credit">Tool by <a href="https://aayush-chand.com.np/" target="_blank" rel="noopener" title="Open aayush-chand.com.np">Aayush Chand</a></p>
+    <div id="toasts" role="status" aria-live="polite"></div>
   </main>
+
+  <!-- how it looks: one tab at a time, controls side by side -->
+  <section class="dock" id="dock" aria-label="Design">
+    <div class="bar">
+      <nav class="nav" role="tablist" aria-label="Design settings" id="nav">
+        <button role="tab" id="tab-colors" aria-controls="p-colors"><svg class="i"><use href="#i-drop"/></svg>Colors</button>
+        <button role="tab" id="tab-style" aria-controls="p-style"><svg class="i"><use href="#i-map"/></svg>Style</button>
+        <button role="tab" id="tab-layout" aria-controls="p-layout"><svg class="i"><use href="#i-frame"/></svg>Layout</button>
+        <button role="tab" id="tab-text" aria-controls="p-text"><svg class="i"><use href="#i-text"/></svg>Text</button>
+      </nav>
+      <button class="fold" id="fold" type="button" aria-expanded="true" aria-controls="panel"><span id="foldText">Hide</span><svg class="i"><use href="#i-chev"/></svg></button>
+    </div>
+
+    <div class="panel" id="panel">
+      <div class="pane" id="p-colors" role="tabpanel" aria-labelledby="tab-colors">
+        <div class="group image">
+          <div class="top"><h3 id="colorsNote">Image</h3><button class="link" id="useFlag" type="button"></button></div>
+          <div class="src" id="drop">
+            <div class="thumb"><img id="srcImg" alt=""></div>
+            <div style="min-width:0"><b id="srcName"></b><span><em>Upload a logo or flag</em><br>or drop or paste one</span></div>
+            <input type="file" id="file" accept="image/*,.svg,.webp,.avif" aria-label="Upload a logo or flag image">
+          </div>
+          <label class="switch" id="bgRow" hidden title="Leave the flat color around the image out"><span>Ignore background <span class="chip" id="bgChip"></span></span><input type="checkbox" id="ignoreBg"><i></i></label>
+        </div>
+        <div class="group palette">
+          <div class="top"><h3>Palette</h3>
+            <span class="links"><button class="link" id="shuffle" type="button">Shuffle</button><button class="link" id="copyPal" type="button">Copy</button><button class="link" id="shadesBtn" type="button" aria-expanded="false" aria-controls="shadesBox">Shades</button><button class="link" id="resetPal" type="button">Reset</button></span></div>
+          <div class="colors" id="colors"></div>
+        </div>
+        <div class="group start">
+          <div class="top"><div class="seg" id="segTpl" role="group" aria-label="Starting images"></div><input class="field" id="flagQ" type="search" placeholder="Search" autocomplete="off" aria-label="Search all country flags"><button class="link" id="flagAll" type="button"></button></div>
+          <div class="tiles" id="tpl"></div>
+        </div>
+      </div>
+
+      <div class="pane" id="p-style" role="tabpanel" aria-labelledby="tab-style" hidden>
+        <div class="group"><h3>Map style</h3><div class="cards" id="presets" role="group" aria-label="Map style"></div></div>
+        <div class="group pair">
+          <div><h3>Labels</h3><div class="seg" id="segLabels" role="group" aria-label="Labels on the map"></div></div>
+          <div><h3>Roads</h3><div class="seg" id="segDetail" role="group" aria-label="Roads shown"></div></div>
+        </div>
+        <div class="group pair slim">
+          <div><label class="cap between" for="road">Road thickness <output id="roadOut"></output></label><input type="range" id="road" min="0.5" max="2.2" step="0.05"></div>
+          <label class="switch"><span>Buildings<small id="buildNote"></small></span><input type="checkbox" id="tBuild"><i></i></label>
+        </div>
+      </div>
+
+      <div class="pane" id="p-layout" role="tabpanel" aria-labelledby="tab-layout" hidden>
+        <div class="group"><h3>Map shape</h3><div class="cards shape" id="layouts" role="group" aria-label="Map shape"></div></div>
+        <div class="group"><h3>Proportions</h3><div class="seg" id="segRatio" role="group" aria-label="Proportions"></div><p class="note" id="ratioNote"></p></div>
+        <div class="group pair" id="wayRow">
+          <div id="orientRow"><h3>Orientation</h3><div class="seg" id="segOrient" role="group" aria-label="Orientation"></div></div>
+          <div id="blendRow"><h3>Two homes meet</h3><div class="seg" id="segBlend" role="group" aria-label="How the two homes meet"></div></div>
+        </div>
+        <div class="group pair slim">
+          <div><label class="cap between" for="rot">Map rotation <output id="rotOut"></output></label><input type="range" id="rot" min="-180" max="180" step="1"></div>
+          <label class="switch"><span>Border line</span><input type="checkbox" id="tBorder"><i></i></label>
+        </div>
+      </div>
+
+      <div class="pane" id="p-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+        <div class="group pair words">
+          <div><div class="top"><label class="cap" for="title">Title</label><button class="link" id="usePlace" type="button"></button></div><input class="field" id="title" maxlength="60" autocomplete="off"></div>
+          <div><label class="cap" for="subtitle">Subtitle</label><input class="field" id="subtitle" maxlength="60" autocomplete="off"></div>
+        </div>
+        <div class="group"><h3>Title font</h3><div class="fonts" id="fonts" role="group" aria-label="Title font"></div></div>
+        <div class="group slim">
+          <label class="cap between" for="tsize">Title size <output id="tsizeOut"></output></label>
+          <input type="range" id="tsize" min="40" max="100" step="1">
+        </div>
+        <div class="group slim">
+          <h3>Show</h3>
+          <label class="switch"><span>All capitals</span><input type="checkbox" id="tCaps"><i></i></label>
+          <label class="switch"><span>Coordinates</span><input type="checkbox" id="tCoords"><i></i></label>
+          <label class="switch"><span>Palette dots</span><input type="checkbox" id="tDots"><i></i></label>
+        </div>
+      </div>
+    </div>
+    <div class="shadesbox" id="shadesBox" hidden><div class="shades" id="shades"></div><p class="note">Click a shade to copy its code.</p></div>
+  </section>
 </div>
-<div id="toasts" role="status" aria-live="polite"></div>
 <div class="dropveil" id="veil" hidden>Drop the image to use its colors</div>
 
 <!-- Loaded in this order; each file can use the ones above it. app.js starts everything. -->
