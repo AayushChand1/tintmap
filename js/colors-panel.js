@@ -2,10 +2,10 @@
 /* The Colors tab: palette rows, shades, flags and sample logos. */
 
 function buildColors(){
-  const ROLE=[['Base','Ground and text'],['Water','Water, streets'],['Accent','Highways, parks']];
+  const ROLE=[['Land','and text'],['Water','and streets'],['Highways','and parks']];
   const parse=v=>{const m=v.trim().replace(/^#/,'');return/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(m)?rgb2hex(...hex2rgb(m)):null};
   ROLE.forEach(([name,what],i)=>{
-    const r=el('div',{className:'color'},`<div class="well"><input type="color" aria-label="${name} color" title="Change the ${name.toLowerCase()} color"><small class="note2"></small>${icon('pen')}</div><div class="what"><b>${name}</b><small>${what}</small></div>
+    const r=el('div',{className:'color'},`<div class="well"><input type="color" aria-label="${name} color" title="Change the ${name.toLowerCase()} color">${icon('pen')}</div><div class="what"><b>${name}</b><small>${what}</small></div>
       <input class="field hex" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="${name} color code">`);
     const well=$('.well',r),pick=$('.well input',r),hex=$('.hex',r);
     const set=h=>{S.palette[i]=h;S.derived[i]=false;S.custom[i]=true;update()};
@@ -18,11 +18,11 @@ function buildColors(){
     $('#colors').append(r);
     syncs.push(()=>{const h=S.palette[i];well.style.background=h;well.style.color=bestOn(h,'#ffffff','#111111');pick.value=h;
       if(document.activeElement!==hex)hex.value=h.toUpperCase();
-      $('.note2',r).textContent=S.custom[i]?'Your color':S.shares[i]!=null?(S.shares[i]<.01?'Under 1':Math.round(S.shares[i]*100))+'% of the image':'Shade made to match'})});
+      pick.title=`Change the ${name.toLowerCase()} color. `+(S.custom[i]?'Your color':S.shares[i]!=null?(S.shares[i]<.01?'Under 1':Math.round(S.shares[i]*100))+'% of the image':'Shade made to match')})});
   // alternating these two swaps walks through all six orders before repeating
   let flip=false;$('#shuffle').onclick=()=>{flip=!flip;reorder(flip?[1,0,2]:[0,2,1])};
   $('#resetPal').onclick=()=>{loadPalette();update()};
-  $('#copyPal').onclick=()=>{const P=getP();copyText(`Base ${P.A}\nWater ${P.B}\nAccent ${P.C}\nOff-white ${P.offW}\nOff-black ${P.offB}`.toUpperCase(),'Palette copied')};
+  $('#copyPal').onclick=()=>{const P=getP();copyText(`Land ${P.A}\nWater ${P.B}\nHighways ${P.C}\nOff-white ${P.offW}\nOff-black ${P.offB}`.toUpperCase(),'Palette copied')};
   let key='';
   syncs.push(()=>{
     const src=SRC.get(S.src);if(src){if($('#srcImg').getAttribute('src')!==src.url)$('#srcImg').src=src.url;$('#srcName').textContent=src.name;$('#bgRow').hidden=!src.inner;$('#bgChip').style.background=src.bg||''}
@@ -31,7 +31,7 @@ function buildColors(){
     document.querySelectorAll('#mark path').forEach((p,i)=>{if(i<3)p.setAttribute('fill',S.palette[i])});
     const P=getP(),sh=$('#shades');sh.innerHTML='';
     const row=(n,list)=>{const d=el('div');d.append(el('span',{textContent:n}));list.forEach(c=>{const b=el('button',{title:c.toUpperCase()});b.setAttribute('aria-label',`Copy ${n} shade ${c}`);b.style.background=c;b.onclick=()=>copyText(c.toUpperCase(),c.toUpperCase()+' copied');d.append(b)});sh.append(d)};
-    [['Base',P.A],['Water',P.B],['Accent',P.C]].forEach(([n,c])=>row(n,[.25,.4,.55,.7,.85].map(L=>tone(c,L))));row('Neutrals',[P.offW,P.offB])});
+    [['Land',P.A],['Water',P.B],['Highways',P.C]].forEach(([n,c])=>row(n,[.25,.4,.55,.7,.85].map(L=>tone(c,L))));row('Neutrals',[P.offW,P.offB])});
   $('#useFlag').onclick=()=>useTemplate(flagOf(S.place));
   syncs.push(()=>{const f=flagOf(S.place);$('#useFlag').hidden=!f||S.src===f.key;if(f)$('#useFlag').textContent=`Use the ${f.name} flag`});
   $('#ignoreBg').onchange=e=>{S.ignoreBg=e.target.checked;loadPalette();update()}}

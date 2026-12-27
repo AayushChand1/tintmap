@@ -9,7 +9,7 @@ function shades(on){$('#shadesBox').hidden=!on;$('#shadesBtn').setAttribute('ari
 /* rows that run past the edge fade out there, and the mouse wheel moves them sideways */
 const strips=()=>[...document.querySelectorAll('.pane:not([hidden]),#tpl')];
 function edges(){strips().forEach(s=>{const x=s.scrollLeft,max=s.scrollWidth-s.clientWidth;s.classList.toggle('more-l',x>4);s.classList.toggle('more-r',x<max-4)})}
-/* popular places open under the search box while it is empty */
+/* where there is no room for the Place panel, popular places open under the empty search box */
 function popular(on){$('#popular').hidden=!on}
 
 function wire(){
@@ -89,7 +89,7 @@ function wire(){
   SIZES.forEach(([w,name])=>{const b=el('button',{},`${icon('tick').replace('class="i"','class="i tick"')}<b>${name}</b><span></span>`);b.setAttribute('role','menuitemradio');b.onclick=()=>{S.exportW=w;save();syncUI();sizeMenu(false);$('#sizeBtn').focus()};menu.append(b)});
   syncs.push(()=>{
     if(!sizeInfo(S.exportW).ok)S.exportW=(SIZES.filter(s=>sizeInfo(s[0]).ok).pop()||SIZES[0])[0];
-    const cur=sizeInfo(S.exportW);const size=SIZES.find(s=>s[0]===S.exportW)[1];$('#sizeLabel').textContent=innerWidth<=820?size.split(' ')[0]:size;$('#sizeBtn').title=`${cur.W} × ${cur.H} px`;
+    const cur=sizeInfo(S.exportW);const size=SIZES.find(s=>s[0]===S.exportW)[1];$('#sizeLabel').textContent=size;$('#sizeBtn').title=`${cur.W} × ${cur.H} px`;
     SIZES.forEach(([w,,use],i)=>{const n=sizeInfo(w),b=menu.children[i];b.disabled=!n.ok;b.setAttribute('aria-checked',String(w===S.exportW));$('span',b).textContent=`${n.W} × ${n.H} px, `+(n.ok?use?'for '+use:`prints at ${n.print}`:'too large for this device')})});
   $('#sizeBtn').onclick=()=>sizeMenu(menu.hidden);
   $('.sizer').onkeydown=e=>{if(menu.hidden)return;const items=[...menu.children].filter(b=>!b.disabled),i=items.indexOf(document.activeElement);

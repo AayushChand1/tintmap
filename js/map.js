@@ -55,6 +55,7 @@ function fit(){
   const g=geo(S),v=$('#view'),cs=getComputedStyle(v);
   const aw=Math.max(60,v.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)),ah=Math.max(60,v.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom));
   const s=Math.min(aw/g.W,ah/g.H),bx=$('#posterbox').style;bx.width=g.W*s+'px';bx.height=g.H*s+'px';
+  $('#stage').style.setProperty('--half',g.W*s/2+'px'); // the map controls sit beside the poster
   $('#poster').style.transform=`scale(${s})`;
   const k=Math.min(3,Math.max(1,s*(devicePixelRatio||1)));
   if(Math.abs(k-chromeK)>.01){chromeK=k;scheduleChrome()}

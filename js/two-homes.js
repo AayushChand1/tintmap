@@ -17,7 +17,7 @@ function setTwo(on){
   if(on)say(fresh?'Now pick your second home.':'Your second home is back.')}
 function flipHomes(){S.flip=!S.flip;if(S.autoText)placeText();update()}
 
-/* the two homes: a card for each in the top bar */
+/* the two homes: a card for each in the Place panel */
 function buildHomes(){
   const where=n=>S.blend==='down'?['Top','Bottom'][n]:['Left','Right'][n];
   const box=$('#homesP');
@@ -29,6 +29,6 @@ function buildHomes(){
         b.title=`Edit ${h.place.name}`;t.innerHTML='';t.append(el('b',{textContent:h.place.name}),el('small',{textContent:where(n)+' half'}))})});
   syncs.push(()=>{const n=order().indexOf(S.side);
     $('#blendRow').hidden=!S.two;$('#where').classList.toggle('two',S.two);
-    $('#colorsNote').textContent=S.two?`Image for ${cut(S.place.name,16)}`:'Image';
-    $('#placeNote').textContent=S.two?`This changes the ${where(n).toLowerCase()} half and its colors.`:'Colors switch to the flag of the country you pick.';
-    $('#q').placeholder=S.two?`Place for the ${where(n).toLowerCase()} half`:'City, address or coordinates';if(innerWidth<=820)$('#q').placeholder='Find a place'})}
+    $('#colorsNote').textContent=S.two?`Flag or logo for ${cut(S.place.name,16)}`:'Flag or logo';
+    $('#placeNote').textContent=S.two?`This changes the ${where(n).toLowerCase()} half and its colors.`:'Colors switch to the flag of the country you pick. You can also search by coordinates.';
+    $('#q').placeholder=S.two?`Place for the ${where(n).toLowerCase()} half`:'City or address';if(innerWidth<=820)$('#q').placeholder='Find a place'})}

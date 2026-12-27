@@ -45,7 +45,7 @@ Plain HTML, CSS and JavaScript, with no framework.
 | `css/styles.css` | The design, with its main colors at the top |
 | `js/` | One file for each part of the tool, such as `palette.js`, `map.js`, `two-homes.js` and `download.js` |
 | `logo/` | The Tintmap logo in several versions |
-| `images/` | The street background and these screenshots |
+| `images/` | The screenshots on this page |
 
 ## Credits
 
