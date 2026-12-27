@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e7e9f4" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0d1023" media="(prefers-color-scheme:dark)">
+<meta name="description" content="Turn any logo or flag into a custom map poster of any place in the world. Runs in your browser.">
+<meta name="author" content="Aayush Chand">
+<title>Tintmap: map posters in your colors</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/tintmap-app-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@600&family=IBM+Plex+Mono:wght@400;500&family=Bebas+Neue&family=Cormorant+Garamond:wght@600&family=Playfair+Display:wght@800&family=Syne:wght@800&family=Archivo+Black&family=DM+Serif+Display&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6.5 6.6 6.5 11.2a6.5 6.5 0 0 1-13 0C5.500 9.600 12 3 12 3z"/><path d="M9 14.500a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3.500 6.500l5.500-2 6 2 5.500-2v13l-5.500 2-6-2-5.500 2z"/><path d="M9 4.500v13M15 6.500v13"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.500"/><path d="M8 6h8v8H8zM9.500 17.500h5"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4"/><path d="M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M16 5l4 4-4 4"/><path d="M20 9H10a5.500 5.500 0 0 0 0 11h3"/></symbol>
+  <symbol id="i-new" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.600-5.900"/><path d="M4 4v4.500h4.500"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-ccw" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 1 2.200 5.100"/><path d="M2.500 9.500L5 12l2.700-2.300"/></symbol>
+  <symbol id="i-cw" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 0-2.200 5.100"/><path d="M21.500 9.500L19 12l-2.700-2.300"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 14l5-5 5 5"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 8.500h15M15.500 5L19 8.500 15.500 12M20 15.500H5M8.500 12L5 15.500 8.500 19"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c1.700 0 2.900-1.200 3.800-2.700M13.200 9.700C14.100 8.200 15.300 7 17 7h3M17.500 4.500L20 7l-2.500 2.500M17.500 14.500L20 17l-2.500 2.500"/></symbol>
+</defs></svg>
+
+<div class="app">
+  <header class="head">
+    <div class="brand">
+      <!-- the three parts of the mark take the colors of the poster (js/colors-panel.js) -->
+      <svg viewBox="4 0 56 60" aria-hidden="true" id="mark"><path d="M11.62 17.4A1.7 1.7 0 0 1 10.14 14.88A25 25 0 0 1 53.86 14.88A1.7 1.7 0 0 1 52.38 17.4Z"/><path d="M8.7 25H25A3.2 3.2 0 0 1 28.2 28.2V54.43A1.7 1.7 0 0 1 25.3 55.64L14.34 44.69A25 25 0 0 1 7 26.68A1.7 1.7 0 0 1 8.7 25Z"/><path d="M55.3 25H39A3.2 3.2 0 0 0 35.8 28.2V54.43A1.7 1.7 0 0 0 38.7 55.64L49.66 44.69A25 25 0 0 0 57 26.68A1.7 1.7 0 0 0 55.3 25Z"/></svg>
+      <h1><span class="vh">Tintmap</span><svg viewBox="0 -67 359.5 91" aria-hidden="true" id="wordmark"><path d="M0 -58.5H47M23.5 -58.5V0M61 -44V0M86 -44V0M86 -21.500A17 17 0 0 1 120 -21.5V0M146.5 -58V-17A11.500 11.500 0 0 0 158 -5.500H163.5M133.5 -38.500H163.5M180 -44V0M180 -23.500A15 15 0 0 1 210 -23.500V0M210 -23.500A15 15 0 0 1 240 -23.500V0M295.5 -44V0M295.5 -22A16.750 16.750 0 1 1 262 -22A16.750 16.750 0 1 1 295.5 -22M320.5 -44V18M320.5 -22A16.750 16.750 0 1 1 354 -22A16.750 16.750 0 1 1 320.5 -22" fill="none" stroke="currentColor" stroke-width="11"/><circle cx="61" cy="-59.5" r="6.6" fill="currentColor"/></svg></h1>
+    </div>
+    <button class="icon" id="undo" type="button" aria-label="Undo" title="Undo"><svg class="i"><use href="#i-undo"/></svg></button>
+    <button class="icon" id="redo" type="button" aria-label="Redo" title="Redo"><svg class="i"><use href="#i-redo"/></svg></button>
+    <button class="icon" id="reset" type="button" aria-label="Start over" title="Start over"><svg class="i"><use href="#i-new"/></svg></button>
+    <div class="sizer">
+      <button class="btn" id="sizeBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="sizeMenu"><span class="vh">Download size: </span><span id="sizeLabel"></span><svg class="i" style="width:16px;height:16px;margin-right:-4px"><use href="#i-chev"/></svg></button>
+      <div class="menu" id="sizeMenu" role="menu" aria-label="Download size" hidden></div>
+    </div>
+    <button class="btn primary" id="dl" type="button"><svg class="i touch-hide" style="width:17px;height:17px"><use href="#i-down"/></svg><span id="dlText">Download</span></button>
+  </header>
+
+  <nav class="nav" role="tablist" aria-label="Poster settings" id="nav">
+    <button role="tab" id="tab-colors" aria-controls="p-colors"><svg class="i"><use href="#i-drop"/></svg>Colors</button>
+    <button role="tab" id="tab-place" aria-controls="p-place"><svg class="i"><use href="#i-pin"/></svg>Place</button>
+    <button role="tab" id="tab-style" aria-controls="p-style"><svg class="i"><use href="#i-map"/></svg>Style</button>
+    <button role="tab" id="tab-layout" aria-controls="p-layout"><svg class="i"><use href="#i-frame"/></svg>Layout</button>
+    <button role="tab" id="tab-text" aria-controls="p-text"><svg class="i"><use href="#i-text"/></svg>Text</button>
+  </nav>
+  <!-- the credit: under the tabs on computers, at the end of the settings on small screens -->
+  <p class="credit side">Tool by <a href="https://aayush-chand.com.np/" target="_blank" rel="noopener" title="Open aayush-chand.com.np">Aayush Chand</a></p>
+
+  <div class="panel" id="panel">
+    <section class="pane" id="p-colors" role="tabpanel" aria-labelledby="tab-colors">
+      <header><h2>Colors</h2><p id="colorsNote"></p></header>
+      <div class="homes" id="homesC" role="group" aria-label="Home to color"></div>
+      <div class="group">
+        <div class="src" id="drop">
+          <div class="thumb"><img id="srcImg" alt=""></div>
+          <div style="min-width:0"><b id="srcName"></b><span><em>Upload a logo or flag</em><br>or drop or paste an image</span></div>
+          <input type="file" id="file" accept="image/*,.svg,.webp,.avif" aria-label="Upload a logo or flag image">
+        </div>
+        <label class="switch" id="bgRow" hidden><span>Ignore background <span class="chip" id="bgChip"></span><small>Leave the flat color around the image out</small></span><input type="checkbox" id="ignoreBg"><i></i></label>
+        <button class="link" id="useFlag" type="button" style="align-self:flex-start"></button>
+      </div>
+      <div class="group">
+        <div class="bar3" id="shareBar" aria-hidden="true"></div>
+        <div id="colors" style="display:grid;gap:10px"></div>
+        <div class="row">
+          <button class="btn small" id="shuffle" type="button"><svg class="i" style="width:16px;height:16px"><use href="#i-swap"/></svg>Shuffle</button>
+          <button class="btn small" id="copyPal" type="button">Copy all</button>
+          <button class="btn small" id="resetPal" type="button">Reset</button>
+        </div>
+        <details><summary>Shades</summary><div class="shades" id="shades"></div><p class="note" style="margin-top:8px">Click a shade to copy its code.</p></details>
+      </div>
+      <div class="group">
+        <h3>Or start from</h3>
+        <div class="seg" id="segTpl" role="group" aria-label="Starting images"></div>
+        <input class="field" id="flagQ" type="search" placeholder="Search all countries" autocomplete="off" aria-label="Search all country flags">
+        <div class="tiles" id="tpl"></div>
+        <button class="link" id="flagAll" type="button" style="align-self:flex-start"></button>
+      </div>
+    </section>
+
+    <section class="pane" id="p-place" role="tabpanel" aria-labelledby="tab-place" hidden>
+      <header><h2>Place</h2><p id="placeNote"></p></header>
+      <div class="group" style="margin-bottom:-6px">
+        <div class="seg" id="segTwo" role="group" aria-label="How many places"></div>
+        <div class="homes" id="homesP" role="group" aria-label="Home to edit"></div>
+      </div>
+      <div class="search" id="search">
+        <svg class="i"><use href="#i-find"/></svg>
+        <input class="field" id="q" type="search" placeholder="City, address or coordinates" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-label="Search for a place">
+        <div class="results" id="results" role="listbox" aria-label="Places" hidden></div>
+      </div>
+      <div class="group">
+        <label class="cap between" for="zoom">Zoom <output id="zoomOut"></output></label>
+        <div class="slide"><button class="icon" type="button" data-zoom="-0.5" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button><input type="range" id="zoom" min="1.5" max="18" step="0.05"><button class="icon" type="button" data-zoom="0.5" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button></div>
+        <label class="cap between" for="rot">Rotation <output id="rotOut"></output></label>
+        <div class="slide"><button class="icon" type="button" data-rot="-15" aria-label="Rotate left 15 degrees"><svg class="i"><use href="#i-ccw"/></svg></button><input type="range" id="rot" min="-180" max="180" step="1"><button class="icon" type="button" data-rot="15" aria-label="Rotate right 15 degrees"><svg class="i"><use href="#i-cw"/></svg></button></div>
+      </div>
+      <div class="group"><h3>Popular places</h3><div class="places" id="cities"></div></div>
+    </section>
+
+    <section class="pane" id="p-style" role="tabpanel" aria-labelledby="tab-style" hidden>
+      <header><h2>Style</h2><p>How your colors are used on the map.</p></header>
+      <div class="cards" id="presets" role="group" aria-label="Map style"></div>
+      <div class="group"><h3>Labels on the map</h3><div class="seg" id="segLabels" role="group" aria-label="Labels on the map"></div></div>
+      <div class="group"><h3>Roads shown</h3><div class="seg" id="segDetail" role="group" aria-label="Roads shown"></div></div>
+      <div class="group">
+        <label class="cap between" for="road">Road thickness <output id="roadOut"></output></label>
+        <input type="range" id="road" min="0.5" max="2.2" step="0.05">
+        <div class="ends" aria-hidden="true"><span>Fine</span><span>Heavy</span></div>
+      </div>
+      <label class="switch"><span>Buildings<small id="buildNote"></small></span><input type="checkbox" id="tBuild"><i></i></label>
+    </section>
+
+    <section class="pane" id="p-layout" role="tabpanel" aria-labelledby="tab-layout" hidden>
+      <header><h2>Layout</h2><p>The shape of the poster and its map.</p></header>
+      <div class="group"><h3>Map shape</h3><div class="cards shape" id="layouts" role="group" aria-label="Map shape"></div></div>
+      <div class="group" id="blendRow"><h3>Two homes meet</h3><div class="seg" id="segBlend" role="group" aria-label="How the two homes meet"></div></div>
+      <div class="group"><h3>Proportions</h3><div class="seg" id="segRatio" role="group" aria-label="Proportions"></div><p class="note" id="ratioNote"></p></div>
+      <div class="group" id="orientRow"><h3>Orientation</h3><div class="seg" id="segOrient" role="group" aria-label="Orientation"></div></div>
+      <label class="switch"><span>Border line<small>A thin line around the poster edge</small></span><input type="checkbox" id="tBorder"><i></i></label>
+    </section>
+
+    <section class="pane" id="p-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+      <header><h2>Text</h2><p>What the poster says below the map.</p></header>
+      <div class="group">
+        <label class="cap" for="title">Title</label><input class="field" id="title" maxlength="60" autocomplete="off">
+        <label class="cap" for="subtitle" style="margin-top:6px">Subtitle</label><input class="field" id="subtitle" maxlength="60" autocomplete="off">
+        <button class="link" id="usePlace" type="button" style="align-self:flex-start"></button>
+      </div>
+      <div class="group"><h3>Title font</h3><div class="fonts" id="fonts" role="group" aria-label="Title font"></div></div>
+      <div class="group">
+        <label class="cap between" for="tsize">Title size <output id="tsizeOut"></output></label>
+        <input type="range" id="tsize" min="40" max="100" step="1">
+      </div>
+      <div>
+        <label class="switch"><span>All capitals</span><input type="checkbox" id="tCaps"><i></i></label>
+        <label class="switch"><span>Coordinates</span><input type="checkbox" id="tCoords"><i></i></label>
+        <label class="switch"><span>Palette dots</span><input type="checkbox" id="tDots"><i></i></label>
+      </div>
+    </section>
+    <p class="credit foot">Tool by <a href="https://aayush-chand.com.np/" target="_blank" rel="noopener" title="Open aayush-chand.com.np">Aayush Chand</a></p>
+  </div>
+
+  <main class="stage" id="stage" aria-label="Poster preview">
+    <div class="loading" id="loading"></div>
+    <div class="view" id="view">
+      <div class="posterbox" id="posterbox"><div class="poster" id="poster">
+        <div id="mapwrap"><div id="map"></div><div id="map2" hidden></div></div>
+        <canvas id="chrome" role="img"></canvas>
+        <button class="edit" id="editText" type="button" aria-label="Edit the poster text" title="Edit text"></button>
+      </div></div>
+    </div>
+    <div class="tools" role="group" aria-label="Map controls">
+      <div class="sides" id="sides" role="group" aria-label="Home to edit"></div>
+      <hr id="sidesLine">
+      <button class="icon" type="button" data-zoom="-0.5" aria-label="Zoom out" title="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button>
+      <output id="zoomOut2" class="touch-hide" aria-label="Zoom level"></output>
+      <button class="icon" type="button" data-zoom="0.5" aria-label="Zoom in" title="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button>
+      <hr>
+      <button class="icon" id="compass" type="button" aria-label="Point north up" title="Point north up"><svg class="i" id="needle" viewBox="0 0 24 24" style="stroke-width:1.3"><path d="M12 3l3.200 9H8.800z" fill="currentColor"/><path d="M12 21l3.200-9H8.800z"/></svg></button>
+      <button class="icon" id="recenter" type="button" aria-label="Back to the chosen place" title="Back to the chosen place"><svg class="i"><use href="#i-target"/></svg></button>
+    </div>
+    <div class="pill" id="hint" hidden></div>
+    <div class="oops" id="oops" role="alert" hidden><b>The map isn’t loading</b><p>Check your internet connection. Your design is saved.</p><button class="btn primary" id="retry" type="button">Try again</button></div>
+  </main>
+</div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div class="dropveil" id="veil" hidden>Drop the image to use its colors</div>
+
+<!-- Loaded in this order; each file can use the ones above it. app.js starts everything. -->
+<script src="js/helpers.js"></script>
+<script src="js/color.js"></script>
+<script src="js/palette.js"></script>
+<script src="js/flags.js"></script>
+<script src="js/presets.js"></script>
+<script src="js/map-style.js"></script>
+<script src="js/poster.js"></script>
+<script src="js/state.js"></script>
+<script src="js/history.js"></script>
+<script src="js/source-image.js"></script>
+<script src="js/map.js"></script>
+<script src="js/two-homes.js"></script>
+<script src="js/search.js"></script>
+<script src="js/download.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/colors-panel.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
